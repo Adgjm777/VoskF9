@@ -106,7 +106,7 @@ WinVosk в архиве не было. Бинарные файлы и модел
 - Новый SHA-256 релизного EXE:
   `58B2365280D38FBE7488B6C4CEA4D8A57409397D846F13427FDCFBA660D0CD2A`.
 - Подготовлен ZIP `VoskF9-v1.0.0-win64.zip` (SHA-256
-  `3830DDCBF03C8A3D81316E3D297459C6740CE7BE8D329C75726EBA25DE8C8E41`)
+  `83198593936158BB04B958E345A0D7929A6D73685CA8E69EFA014CDEE83D1E21`)
   с EXE, моделью `vosk-model-small-ru-0.22`,
   DLL, лицензиями, `AUTHORSHIP.md` и инструкцией на русском и
   английском языках.

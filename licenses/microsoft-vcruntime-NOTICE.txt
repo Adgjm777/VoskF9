@@ -1,0 +1,12 @@
+Microsoft Visual C++ Runtime
+
+Files: VCRUNTIME140.dll, VCRUNTIME140_1.dll
+Version: 14.42.34438.0
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+These files are redistributed as part of the Microsoft Visual C++
+Redistributable package under the Microsoft Visual Studio licence terms.
+No open-source licence applies.
+
+Licence terms: https://visualstudio.microsoft.com/license-terms/

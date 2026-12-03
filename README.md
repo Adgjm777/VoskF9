@@ -24,7 +24,7 @@
 
 ### Скачать
 
-Последний релиз: [VoskF9 v1.0.0 для Windows 10 (64-бит)](https://github.com/Adgjm777/VoskF9/releases/tag/v1.0.0). Прямая ссылка на ZIP: <https://github.com/Adgjm777/VoskF9/releases/download/v1.0.0/VoskF9-v1.0.0-win64.zip>. В ZIP входят программа, русская модель Vosk, необходимые DLL, лицензии и инструкция по запуску. SHA-256 архива: `3830DDCBF03C8A3D81316E3D297459C6740CE7BE8D329C75726EBA25DE8C8E41`.
+Последний релиз: [VoskF9 v1.0.0 для Windows 10 (64-бит)](https://github.com/Adgjm777/VoskF9/releases/tag/v1.0.0). Прямая ссылка на ZIP: <https://github.com/Adgjm777/VoskF9/releases/download/v1.0.0/VoskF9-v1.0.0-win64.zip>. В ZIP входят программа, русская модель Vosk, необходимые DLL, лицензии и инструкция по запуску. SHA-256 архива: `83198593936158BB04B958E345A0D7929A6D73685CA8E69EFA014CDEE83D1E21`.
 
 VoskF9 подходит для голосового ввода Windows 10, голосового набора текста и диктовки в браузере, ChatGPT, Блокноте и других приложениях. Распознавание русской речи выполняется офлайн.
 
@@ -224,7 +224,7 @@ cloud services and the application opens no network connections.
 
 ### Download
 
-Latest release: [VoskF9 v1.0.0 for Windows 10 (64-bit)](https://github.com/Adgjm777/VoskF9/releases/tag/v1.0.0). Direct ZIP link: <https://github.com/Adgjm777/VoskF9/releases/download/v1.0.0/VoskF9-v1.0.0-win64.zip>. The ZIP includes the application, the Russian Vosk model, the required DLLs, licence texts and a first-run guide. Archive SHA-256: `3830DDCBF03C8A3D81316E3D297459C6740CE7BE8D329C75726EBA25DE8C8E41`.
+Latest release: [VoskF9 v1.0.0 for Windows 10 (64-bit)](https://github.com/Adgjm777/VoskF9/releases/tag/v1.0.0). Direct ZIP link: <https://github.com/Adgjm777/VoskF9/releases/download/v1.0.0/VoskF9-v1.0.0-win64.zip>. The ZIP includes the application, the Russian Vosk model, the required DLLs, licence texts and a first-run guide. Archive SHA-256: `83198593936158BB04B958E345A0D7929A6D73685CA8E69EFA014CDEE83D1E21`.
 
 VoskF9 is intended for offline voice typing for Windows, Russian speech recognition, speech-to-text and voice dictation in browsers, ChatGPT, Notepad and other applications.
 

@@ -32,7 +32,7 @@
 | PortAudio | binaries из sounddevice 0.5.6 | Ross Bencina, Phil Burk | MIT | `licenses/portaudio-LICENSE.txt` |
 | Python / CPython | 3.14.2 | Python Software Foundation | PSF-2.0 | `licenses/python-LICENSE.txt`; включает уведомления для bzip2, libffi и zstd |
 | Tcl/Tk | 8.6.15 | Regents of the University of California и другие | Tcl/Tk terms | `licenses/tcl-tk-license.terms` |
-| OpenSSL (`libcrypto-3.dll`, `libssl-3.dll`) | 3.0.18 | The OpenSSL Project Authors | Apache-2.0 | `licenses/openssl-LICENSE.txt`; copyright указан в версии DLL |
+| OpenSSL (`libcrypto-3.dll`, `libssl-3.dll`) | 3.0.18 | The OpenSSL Project Authors | Apache-2.0 | `licenses/openssl-LICENSE.txt`, `licenses/openssl-NOTICE.txt` |
 | zlib (`zlib1.dll`) | 1.3.1 | Jean-loup Gailly, Mark Adler | Zlib | `licenses/zlib-LICENSE.txt` |
 | libffi (`libffi-8.dll`) | версия в DLL не указана | Anthony Green, Red Hat и другие | MIT | текст включён в `licenses/python-LICENSE.txt` |
 | cffi / `_cffi_backend` | 2.0.0 | Armin Rigo, Maciej Fijalkowski | MIT | `licenses/cffi-LICENSE.txt` |
@@ -40,7 +40,7 @@
 | bzip2 / `_bz2.pyd` | 1.0.8 | Julian R Seward | BSD-подобная | текст в `licenses/python-LICENSE.txt` |
 | zstd / `_zstd.pyd` | версия в DLL не указана | Meta Platforms и участники | BSD-3-Clause | текст в `licenses/python-LICENSE.txt` |
 | GCC runtime (`libstdc++-6.dll`, `libgcc_s_seh-1.dll`, `libwinpthread-1.dll`) | версия в DLL не указана | GCC contributors | GPL-3.0 + GCC Runtime Library Exception | `licenses/gpl-3.0.txt`, `licenses/gcc-runtime-library-exception.txt`; исключение разрешает распространение runtime с независимой программой |
-| Microsoft Visual C++ Runtime (`VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`) | 14.42.34438.0 | Microsoft Corporation | проприетарная лицензия Microsoft | распространяется как redistributable вместе с приложением; отдельный открытый текст лицензии не применяется |
+| Microsoft Visual C++ Runtime (`VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`) | 14.42.34438.0 | Microsoft Corporation | проприетарная лицензия Microsoft | распространяется как redistributable вместе с приложением; `licenses/microsoft-vcruntime-NOTICE.txt`; отдельный открытый текст лицензии не применяется |
 | PyInstaller bootloader | 6.22.3 | PyInstaller Development Team | GPL-2.0-or-later + bootloader exception | `licenses/pyinstaller-COPYING.txt` |
 | Pillow / `_imaging*.pyd` | 12.3.0 | Pillow contributors | MIT-CMU | `licenses/pillow-LICENSE.txt`; включает уведомления встроенных библиотек |
 | sounddevice | 0.5.6 | Matthias Geier | MIT | `licenses/sounddevice-LICENSE.txt` |

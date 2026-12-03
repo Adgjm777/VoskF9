@@ -100,5 +100,4 @@ is present in the release archive.
 The release also contains full texts for PortAudio, Unicode CLDR,
 OpenSSL, zlib, liblzma, cffi, certifi, charset_normalizer, urllib3,
 idna, tqdm, colorama, six, srt, packaging and setuptools. The complete
-component inventory is in `docs/LICENSE_AUDIT.md`. The original
-WinVosk notices above are preserved.
+component inventory is in `docs/LICENSE_AUDIT.md`. OpenSSL attribution is in `licenses/openssl-NOTICE.txt`; Microsoft Visual C++ Runtime terms are in `licenses/microsoft-vcruntime-NOTICE.txt`. The original WinVosk notices above are preserved.

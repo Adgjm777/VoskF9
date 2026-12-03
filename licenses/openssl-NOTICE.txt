@@ -1,0 +1,8 @@
+OpenSSL 3.0.18
+
+Copyright 1998-2025 The OpenSSL Project Authors. All rights reserved.
+
+Licensed under the Apache License, Version 2.0. The full licence text is
+in `openssl-LICENSE.txt`.
+
+Project: https://www.openssl.org/

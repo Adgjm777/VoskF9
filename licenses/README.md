@@ -14,7 +14,10 @@
 - `unicode-3.0.txt` — Unicode License v3 для CLDR.
 - `python-LICENSE.txt` — PSF-2.0 и включённые уведомления CPython.
 - `tcl-tk-license.terms` — Tcl/Tk.
-- `openssl-LICENSE.txt` — Apache-2.0 для OpenSSL 3.0.18.
+- `openssl-LICENSE.txt`, `openssl-NOTICE.txt` — Apache-2.0 и
+  attribution для OpenSSL 3.0.18.
+- `microsoft-vcruntime-NOTICE.txt` — условия распространения
+  Microsoft Visual C++ Runtime.
 - `portaudio-LICENSE.txt` — MIT для PortAudio.
 - `zlib-LICENSE.txt` — Zlib.
 - `liblzma-COPYING.txt` — 0BSD для liblzma/XZ Utils.
