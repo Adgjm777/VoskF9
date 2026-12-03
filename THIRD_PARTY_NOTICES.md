@@ -21,7 +21,7 @@ it is allowed.
 | --- | --- | --- | --- | --- |
 | vosk | 0.3.45 | Apache-2.0 | the recogniser, the Kaldi decoder | `licenses/apache-2.0.txt` |
 | sounddevice | 0.5.6 | MIT | microphone capture | `licenses/sounddevice-LICENSE.txt` |
-| pystray | 0.19.5 | LGPL-3.0 | the tray icon and its menu | `licenses/pystray-COPYING.txt`, `licenses/pystray-COPYING.LGPL.txt` |
+| pystray | 0.19.5 | LGPL-3.0 | removed from VoskF9 1.0.0; original WinVosk used it for the tray | `licenses/pystray-COPYING.txt`, `licenses/pystray-COPYING.LGPL.txt` |
 | Pillow | 12.3.0 | MIT-CMU | the generated tray icon | `licenses/pillow-LICENSE.txt` |
 | pyperclip | 1.11.0 | BSD | copying text out, never in | `licenses/pyperclip-LICENSE.txt`, `licenses/pyperclip-AUTHORS.txt` |
 | pyinstaller | 6.22.3 | GPL-2.0-or-later with a bundling exception | building `WinVosk.exe` | `licenses/pyinstaller-COPYING.txt` |
@@ -87,4 +87,18 @@ go in; the others must not.
 
 ## Review note (2026-12-03)
 
-No new third-party dependencies were added for the punctuation and insertion work; that module uses only the Python standard library. The unresolved items listed above (pystray LGPL-3.0 bundling, missing full texts for PortAudio, Kaldi/OpenFst, CLDR and the extra PYZ modules, unconfirmed WinVosk 2.2.0 tag, missing LICENSE in the model folder) remain open. This repository publishes documentation only, without EXE, DLL or model files.
+No new third-party dependencies were added for the punctuation and insertion work; that module uses only the Python standard library. The issues recorded during the earlier audit (pystray LGPL-3.0 bundling and missing licence texts) were addressed in the VoskF9 1.0.0 release build described below. The public tag for WinVosk 2.2.0 is still unconfirmed, and the Vosk model archive still has no separate LICENSE file; those provenance notes are retained rather than hidden.
+
+## VoskF9 1.0.0 binary release
+
+The VoskF9 1.0.0 ZIP is built from the verified WinVosk 2.2.0
+executable with one deliberate change: the pystray package and all
+its submodules were removed from the PyInstaller archive and replaced
+with an original Win32 tray module written for VoskF9. No pystray code
+is present in the release archive.
+
+The release also contains full texts for PortAudio, Unicode CLDR,
+OpenSSL, zlib, liblzma, cffi, certifi, charset_normalizer, urllib3,
+idna, tqdm, colorama, six, srt, packaging and setuptools. The complete
+component inventory is in `docs/LICENSE_AUDIT.md`. The original
+WinVosk notices above are preserved.

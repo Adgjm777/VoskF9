@@ -1,107 +1,94 @@
-# Аудит лицензий и проблемных компонентов
+# Аудит лицензий и состава бинарного релиза
 
-Дата аудита: 02.12.2026. Это техническая проверка, не
-юридическая консультация. Перед публикацией нужен финальный
-просмотр лицензий и, при необходимости, консультация юриста.
+Дата аудита: 03.12.2026. Проверка выполнена по фактическим файлам
+основной сборки `C:\WinVosk\WinVosk-2.2.0-win64` и по релизной
+сборке VoskF9 1.0.0. Это технический аудит, а не юридическая
+консультация. Перед коммерческим распространением желательна
+проверка юристом.
 
-## Исходная сборка
+## Исходная и релизная сборка
 
-Использован архив `WinVosk-2.2.0-win64.zip`. Внутри:
-`LICENSE` (Apache License 2.0), `NOTICE` с записью
-`Copyright 2026 PAV`, `THIRD_PARTY_NOTICES.md`, папка
-`licenses/` и `README.txt`. Исходников `.py`, git-метаданных и
-`requirements.txt` в архиве нет.
+- Исходный EXE: `WinVosk.exe`, SHA-256
+  `85A2222063B85CED5F1440B68964A2C9AAB65372B90655655F54AACF40DDDF58`.
+- Релизный EXE VoskF9 1.0.0: SHA-256
+  `58B2365280D38FBE7488B6C4CEA4D8A57409397D846F13427FDCFBA660D0CD2A`.
+- Отличие релизного EXE от исходного: из PyInstaller-архива удалён
+  `pystray` (LGPL-3.0), вместо него добавлен собственный модуль
+  системного трея на Win32. Остальные модули и модель не заменялись.
+- Модель: `vosk-model-small-ru-0.22`, распространяется отдельно в
+  релизном ZIP без изменений.
 
-Публичный GitHub-репозиторий и тег 2.2.0 по доступному поиску
-подтвердить не удалось. Вывод об исходной лицензии сделан по
-файлам внутри архива 2.2.0, а не по текущей версии какого-либо
-репозитория. Для полной уверенности нужно получить у PAV ссылку
-на исходный тег или письменное подтверждение.
+## Компоненты релизного ZIP
 
-## Состояние компонентов
+| Компонент | Версия | Правообладатель | Лицензия | Условия и уведомления |
+| --- | --- | --- | --- | --- |
+| WinVosk | 2.2.0 | PAV, copyright 2026 | Apache-2.0 | `LICENSE`, `NOTICE`; авторство оригинала сохранено |
+| VoskF9 changes | 1.0.0 | Виталий Москалёв | Apache-2.0 | `AUTHORSHIP.md`, `NOTICE`; авторство оригинала не присваивается |
+| Vosk API | 0.3.45 | Alpha Cephei Inc | Apache-2.0 | `licenses/apache-2.0.txt`; attribution в `NOTICE` |
+| Vosk model `vosk-model-small-ru-0.22` | 0.22 | Alpha Cephei Inc | Apache-2.0 | отдельного LICENSE в архиве модели нет; ссылка на официальную страницу и текст Apache приложены |
+| Kaldi | в составе `libvosk.dll` | Kaldi contributors | Apache-2.0 | статически связан upstream; текст Apache приложен |
+| OpenFst | в составе `libvosk.dll` | OpenFst contributors | Apache-2.0 | статически связан upstream; текст Apache приложен |
+| Unicode CLDR | в составе `libvosk.dll` | Unicode, Inc. | Unicode-3.0 | `licenses/unicode-3.0.txt`; attribution only |
+| PortAudio | binaries из sounddevice 0.5.6 | Ross Bencina, Phil Burk | MIT | `licenses/portaudio-LICENSE.txt` |
+| Python / CPython | 3.14.2 | Python Software Foundation | PSF-2.0 | `licenses/python-LICENSE.txt`; включает уведомления для bzip2, libffi и zstd |
+| Tcl/Tk | 8.6.15 | Regents of the University of California и другие | Tcl/Tk terms | `licenses/tcl-tk-license.terms` |
+| OpenSSL (`libcrypto-3.dll`, `libssl-3.dll`) | 3.0.18 | The OpenSSL Project Authors | Apache-2.0 | `licenses/openssl-LICENSE.txt`; copyright указан в версии DLL |
+| zlib (`zlib1.dll`) | 1.3.1 | Jean-loup Gailly, Mark Adler | Zlib | `licenses/zlib-LICENSE.txt` |
+| libffi (`libffi-8.dll`) | версия в DLL не указана | Anthony Green, Red Hat и другие | MIT | текст включён в `licenses/python-LICENSE.txt` |
+| cffi / `_cffi_backend` | 2.0.0 | Armin Rigo, Maciej Fijalkowski | MIT | `licenses/cffi-LICENSE.txt` |
+| liblzma / `_lzma.pyd` | версия в DLL не указана | XZ Utils contributors | 0BSD | `licenses/liblzma-COPYING.txt` |
+| bzip2 / `_bz2.pyd` | 1.0.8 | Julian R Seward | BSD-подобная | текст в `licenses/python-LICENSE.txt` |
+| zstd / `_zstd.pyd` | версия в DLL не указана | Meta Platforms и участники | BSD-3-Clause | текст в `licenses/python-LICENSE.txt` |
+| GCC runtime (`libstdc++-6.dll`, `libgcc_s_seh-1.dll`, `libwinpthread-1.dll`) | версия в DLL не указана | GCC contributors | GPL-3.0 + GCC Runtime Library Exception | `licenses/gpl-3.0.txt`, `licenses/gcc-runtime-library-exception.txt`; исключение разрешает распространение runtime с независимой программой |
+| Microsoft Visual C++ Runtime (`VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`) | 14.42.34438.0 | Microsoft Corporation | проприетарная лицензия Microsoft | распространяется как redistributable вместе с приложением; отдельный открытый текст лицензии не применяется |
+| PyInstaller bootloader | 6.22.3 | PyInstaller Development Team | GPL-2.0-or-later + bootloader exception | `licenses/pyinstaller-COPYING.txt` |
+| Pillow / `_imaging*.pyd` | 12.3.0 | Pillow contributors | MIT-CMU | `licenses/pillow-LICENSE.txt`; включает уведомления встроенных библиотек |
+| sounddevice | 0.5.6 | Matthias Geier | MIT | `licenses/sounddevice-LICENSE.txt` |
+| pyperclip | 1.11.0 | Al Sweigart | BSD | `licenses/pyperclip-LICENSE.txt` |
+| pywin32-ctypes | 0.2.3 | David Cournapeau и участники | PSF-2.0 | `licenses/pywin32-ctypes-LICENSE.txt` |
+| certifi | 2026.07.22 | Kenneth Reitz и участники | MPL-2.0 | `licenses/certifi-LICENSE.txt` |
+| charset_normalizer (включая `cd`/`md` pyd) | 3.5.2 | Ahmed TAHRI | MIT | `licenses/charset_normalizer-LICENSE.txt` |
+| urllib3 | 2.8.0 | Andrey Petrov и участники | MIT | `licenses/urllib3-LICENSE.txt` |
+| idna | 3.20 | Kim Davies | BSD-3-Clause | `licenses/idna-LICENSE.md` |
+| tqdm | 4.67.1 | tqdm developers | MPL-2.0 AND MIT | `licenses/tqdm-LICENCE` |
+| colorama | 0.4.6 | Jonathan Hartley | BSD-3-Clause | `licenses/colorama-LICENSE.txt` |
+| six | 1.17.0 | Benjamin Peterson | MIT | `licenses/six-LICENSE.txt` |
+| srt | 3.5.3 | Chris Down | MIT | `licenses/srt-LICENSE.txt` |
+| packaging | 26.3 | Python Packaging Authority | Apache-2.0 OR BSD-2-Clause | `licenses/packaging-LICENSE*` |
+| setuptools | 80.9.0 | Python Packaging Authority | MIT | `licenses/setuptools-LICENSE.txt` |
+| pyinstaller-hooks-contrib | 2026.8 | PyInstaller Development Team | GPL-2.0-or-later + exception | только этап сборки; в релизный ZIP не входит |
+| Space Grotesk | 2.000 | Florian Karsten | SIL OFL 1.1 | `licenses/spacegrotesk-OFL.txt`, AUTHORS |
+| JetBrains Mono | 2.304 | JetBrains | SIL OFL 1.1 | `licenses/jetbrainsmono-OFL.txt`, AUTHORS |
 
-| Компонент | Лицензия | Текст в проекте | Статус |
-| --- | --- | --- | --- |
-| WinVosk 2.2.0 (PAV) | Apache-2.0 | `LICENSE`, `NOTICE` | есть; сохранить copyright |
-| Vosk API 0.3.45 | Apache-2.0 | `licenses/apache-2.0.txt` | есть; добавить attribution Vosk |
-| Модель `vosk-model-small-ru-0.22` | Apache-2.0 | отдельного LICENSE в модели нет | подтверждено на alphacephei.com/vosk/models; добавить ссылку и текст Apache |
-| PyInstaller 6.22.3 | GPL-2.0-or-later + bundling exception | `licenses/pyinstaller-COPYING.txt` | есть; не менять PyInstaller |
-| pyinstaller-hooks-contrib | GPL-2.0-or-later + exception | `licenses/pyinstaller-hooks-contrib-LICENSE.txt` | есть |
-| pystray 0.19.5 | LGPL-3.0 | `licenses/pystray-COPYING.txt`, `licenses/pystray-COPYING.LGPL.txt` | **проблема**: вшит в PyInstaller-архив; нужен источник и возможность замены |
-| Pillow 12.3.0 | MIT-CMU | `licenses/pillow-LICENSE.txt` | есть |
-| sounddevice 0.5.6 | MIT | `licenses/sounddevice-LICENSE.txt` | есть |
-| PortAudio | MIT | отдельного текста нет | **добавить** |
-| pyperclip 1.11.0 | BSD | `licenses/pyperclip-LICENSE.txt`, AUTHORS | есть |
-| pywin32-ctypes | PSF-2.0 | `licenses/pywin32-ctypes-LICENSE.txt` | есть |
-| GCC runtime (`libstdc++`, `libgcc`, `libwinpthread`) | GPL-3.0 + GCC Runtime Library Exception | `licenses/gcc-runtime-library-exception.txt` | есть; исключение сохранить |
-| CPython (`python314.dll`) | PSF License | `licenses/python-LICENSE.txt` | есть |
-| Tcl/Tk | Tcl/Tk terms | `licenses/tcl-tk-license.terms` | есть |
-| Kaldi, OpenFst | Apache-2.0 | только упоминание в NOTICE | **добавить полные тексты/уведомления** |
-| CLDR | Unicode-3.0 | только упоминание | **добавить уведомление** |
-| Space Grotesk, JetBrains Mono | SIL OFL 1.1 | OFL и AUTHORS | есть; шрифты не переименовывать |
-| altgraph, pefile | MIT | `licenses/altgraph-LICENSE.txt`, `licenses/pefile-LICENSE.txt` | только build-time; в релиз не входят |
+## Компонент, который был проблемой
 
-## Дополнительные Python-модули в PYZ
+`pystray` 0.19.5 распространяется по LGPL-3.0. В WinVosk 2.2.0 он
+был вшит в PyInstaller-архив, а исходников приложения для
+перекомпоновки не было. В VoskF9 1.0.0 `pystray` и все его
+подмодули удалены из PYZ; вместо них используется оригинальный
+модуль `pystray`-совместимого API на Win32, написанный для VoskF9.
+В релизном ZIP кода pystray нет. Тексты pystray оставлены в
+репозитории только как исторические материалы.
 
-В упакованном `WinVosk.exe` найдены модули, которых нет в
-таблице оригинального NOTICE или для которых нет полного
-текста лицензии:
+## Ограничения аудита
 
-- `certifi` — MPL-2.0;
-- `charset_normalizer` — MIT;
-- `urllib3` — MIT;
-- `idna` — BSD-3-Clause;
-- `tqdm` — MPL-2.0/MIT;
-- `colorama` — BSD-3-Clause;
-- `six` — MIT;
-- `srt` — MIT;
-- `packaging` — Apache-2.0/BSD;
-- `setuptools` — MIT.
-
-Нужно либо добавить официальные тексты этих лицензий, либо
-удалить неиспользуемые модули из сборки. Не заменять
-отсутствующие тексты выдуманными формулировками.
-
-## Главные проблемы до релиза
-
-1. **pystray / LGPL-3.0.** Библиотека вшита в исполняемый файл.
-   LGPL требует обеспечить возможность замены/перекомпоновки и
-   доступ к исходникам библиотеки. Варианты:
-   - заменить pystray собственной реализацией трея на Win32;
-   - вынести pystray отдельным устанавливаемым пакетом;
-   - предоставить исходники pystray, лицензию и инструкцию по
-     пересборке (юридическую достаточность должен подтвердить
-     специалист).
-2. **Недостающие тексты лицензий** PortAudio, Kaldi/OpenFst,
-   CLDR и дополнительных Python-модулей.
-3. **Авторство и тег 2.2.0.** В архиве есть `Copyright 2026 PAV`,
-   но публичный тег не подтверждён.
-4. **Модель.** Она распространяется по Apache-2.0 по официальной
-   странице, но в папке модели нет LICENSE. Добавить ссылку,
-   attribution и текст Apache.
-5. **Название.** Apache-2.0 не даёт прав на товарный знак.
-   Использовать `VoskF9` и явную пометку «неофициальная сборка»,
-   не выдавать проект за WinVosk от PAV.
-
-## Что обязательно приложить к релизу
-
-- `LICENSE` (Apache-2.0).
-- `NOTICE` с оригинальным copyright PAV и нашим уведомлением об
-  изменениях.
-- `THIRD_PARTY_NOTICES.md`.
-- Полные тексты всех лицензий из таблицы выше.
-- `README.md` с описанием изменений и дисклеймером.
-- `SHA256SUMS` для опубликованных файлов.
-- Исходники pystray или инструкцию по замене/пересборке, если
-  pystray остаётся в сборке.
+- Точные версии некоторых бинарных библиотек не указаны в DLL
+  (`libffi`, GCC runtime, Kaldi/OpenFst/CLDR внутри `libvosk.dll`).
+  Их лицензии подтверждены по составу сборки и официальным
+  источникам, но версия не выдумывается.
+- Текст лицензии Microsoft Visual C++ Runtime не является
+  open-source текстом; файлы распространяются как официальный
+  redistributable Microsoft в составе приложения.
+- Полные тексты лицензий приложены в папке `licenses/` релизного
+  ZIP. Оригинальные `LICENSE` и `NOTICE` WinVosk сохранены.
+- Аудит не заменяет юридическую консультацию.
 
 ## Вывод
 
-Распространение изменённой сборки в целом возможно по Apache-2.0
-при сохранении LICENSE/NOTICE, указании изменённых файлов и
-полном комплекте сторонних лицензий. Сейчас релиз **не готов**:
-блокируют LGPL pystray и отсутствующие тексты лицензий.
-
-## Проверка 03.12.2026
-
-Новых сторонних зависимостей не добавлено. Модуль автоматической пунктуации и исправления вставки использует только стандартную библиотеку Python. Все вопросы из этого аудита (pystray LGPL-3.0, отсутствующие тексты PortAudio, Kaldi/OpenFst, CLDR и дополнительных модулей PYZ, неподтверждённый тег WinVosk 2.2.0, отсутствие LICENSE в папке модели) остаются открытыми и не скрываются. Публикуется только документация, без EXE, DLL и модели.
+По фактическому составу релизного ZIP после удаления `pystray`
+остались Apache-2.0, MIT, BSD, PSF, Tcl/Tk, Zlib, 0BSD, Unicode-3.0
+и GPL-3.0 с GCC Runtime Library Exception. Явных запретов на
+распространение бинарного архива в этих условиях не выявлено.
+Обязательные тексты и уведомления приложены; модель Vosk
+распространяется по Apache-2.0. Бинарный релиз можно публиковать
+как неофициальную сборку VoskF9 с сохранением авторства WinVosk.

@@ -22,6 +22,12 @@
 > WinVosk распространяется по Apache License 2.0; авторство
 > оригинального проекта не присваивается.
 
+### Скачать
+
+Последний релиз: [VoskF9 v1.0.0 для Windows 10 (64-бит)](https://github.com/Adgjm777/VoskF9/releases/tag/v1.0.0). Прямая ссылка на ZIP: <https://github.com/Adgjm777/VoskF9/releases/download/v1.0.0/VoskF9-v1.0.0-win64.zip>. В ZIP входят программа, русская модель Vosk, необходимые DLL, лицензии и инструкция по запуску. SHA-256 архива: `3830DDCBF03C8A3D81316E3D297459C6740CE7BE8D329C75726EBA25DE8C8E41`.
+
+VoskF9 подходит для голосового ввода Windows 10, голосового набора текста и диктовки в браузере, ChatGPT, Блокноте и других приложениях. Распознавание русской речи выполняется офлайн.
+
 ### Возможности
 
 Реализовано и проверено:
@@ -81,23 +87,24 @@
 
 - Windows 10 (64-бит); другие версии Windows не проверялись;
 - рабочий микрофон;
-- русская модель Vosk `vosk-model-small-ru-0.22` (в репозиторий не
-  входит);
+- русская модель Vosk `vosk-model-small-ru-0.22` (входит в релизный
+  ZIP; в Git-репозитории модели нет);
 - свободное место под модель и журналы.
 
 ### Установка и запуск
 
-1. Распакуйте архив целиком: `WinVosk.exe` ищет модель и пишет
+1. Скачайте `VoskF9-v1.0.0-win64.zip` со страницы Releases.
+2. Распакуйте архив целиком: `WinVosk.exe` ищет модель и пишет
    журналы рядом с собой.
-2. Запустите `WinVosk.exe` из распакованной папки.
-3. Значок появится в системном трее.
-4. Удерживайте F9, говорите, отпустите F9 — текст вставится в
+3. Запустите `WinVosk.exe` из распакованной папки.
+4. Значок появится в системном трее.
+5. Удерживайте F9, говорите, отпустите F9 — текст вставится в
    активное окно.
-5. Настройки хранятся в `settings.json`, собственные слова — в
+6. Настройки хранятся в `settings.json`, собственные слова — в
    `phrases.txt` (пример: `phrases.example.txt`).
 
-Готовой сборки в этом репозитории нет: EXE, DLL и модель Vosk не
-публикуются.
+В Git-репозитории бинарных файлов нет. Готовая сборка с EXE, DLL
+и моделью Vosk публикуется отдельно в разделе Releases.
 
 ### Известные ограничения
 
@@ -124,13 +131,16 @@
 - Полный текст лицензии: [LICENSE](LICENSE).
 - Уведомления об изменениях: [NOTICE](NOTICE).
 - Сторонние компоненты: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- Аудит и незакрытые вопросы: [docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md).
+- Аудит лицензий и состав компонентов: [docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md).
 - Заметки об исходном коде: [docs/SOURCE_NOTES.md](docs/SOURCE_NOTES.md).
 
-Основной нерешённый вопрос — LGPL-3.0 у `pystray`, который вшит в
-PyInstaller-архив. Пока он не закрыт, бинарный релиз не
-публикуется. Извлечённый из `WinVosk.exe` байткод не выдаётся за
-оригинальные исходники.
+В версии 1.0.0 LGPL-компонент `pystray` удалён из сборки и заменён
+собственной реализацией системного трея на Win32. Лицензионный
+аудит, состав компонентов и полные тексты лицензий приведены в
+[docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+и папке [licenses/](licenses/). Это техническая проверка, а не
+юридическая консультация. Извлечённый из `WinVosk.exe` байткод
+не выдаётся за оригинальные исходники.
 
 ### Об авторе
 
@@ -160,12 +170,12 @@ PyInstaller-архив. Пока он не закрыт, бинарный рел
 
 ### Контакты
 
-- Телефон: **+7 988 970-00-17**
-- Telegram: связь по номеру телефона **+7 988 970-00-17**
-- MAX: связь по номеру телефона **+7 988 970-00-17**
+- Telegram: <https://t.me/vitaliihihi>
+- MAX: <https://web.max.ru/185928562>
+- GitHub: <https://github.com/Adgjm777>
 
-Прямые ссылки на профили Telegram и MAX не указаны намеренно: их
-нужно добавлять только после проверки корректного адреса. WhatsApp
+Telegram и MAX — основные каналы связи по вопросам проекта,
+сообщениям об ошибках и предложениям о сотрудничестве. WhatsApp
 в проекте не используется.
 
 ### Отличия от WinVosk 2.2.0
@@ -184,8 +194,9 @@ PyInstaller-архив. Пока он не закрыт, бинарный рел
 
 ### Статус репозитория
 
-В репозитории только документация и лицензионные материалы. Здесь
-нет:
+В Git-репозитории только документация, авторские сведения и
+лицензионные материалы. Бинарные файлы публикуются в GitHub
+Releases. В репозитории нет:
 
 - `WinVosk.exe` и других исполняемых файлов;
 - модели Vosk;
@@ -210,6 +221,12 @@ cloud services and the application opens no network connections.
 > endorsed by, the author of the original WinVosk (PAV). The original
 > WinVosk is distributed under the Apache License 2.0, and authorship
 > of the original project is not claimed here.
+
+### Download
+
+Latest release: [VoskF9 v1.0.0 for Windows 10 (64-bit)](https://github.com/Adgjm777/VoskF9/releases/tag/v1.0.0). Direct ZIP link: <https://github.com/Adgjm777/VoskF9/releases/download/v1.0.0/VoskF9-v1.0.0-win64.zip>. The ZIP includes the application, the Russian Vosk model, the required DLLs, licence texts and a first-run guide. Archive SHA-256: `3830DDCBF03C8A3D81316E3D297459C6740CE7BE8D329C75726EBA25DE8C8E41`.
+
+VoskF9 is intended for offline voice typing for Windows, Russian speech recognition, speech-to-text and voice dictation in browsers, ChatGPT, Notepad and other applications.
 
 ### Features
 
@@ -270,23 +287,25 @@ perfect punctuation is not guaranteed.
 
 - Windows 10 (64-bit); other Windows versions have not been tested;
 - a working microphone;
-- the Russian Vosk model `vosk-model-small-ru-0.22` (not included in
-  this repository);
+- the Russian Vosk model `vosk-model-small-ru-0.22` (included in the
+  release ZIP; not stored in the Git repository);
 - free disk space for the model and logs.
 
 ### Installation and first run
 
-1. Unpack the whole archive: `WinVosk.exe` looks for the model and
+1. Download `VoskF9-v1.0.0-win64.zip` from the Releases page.
+2. Unpack the whole archive: `WinVosk.exe` looks for the model and
    writes its logs next to itself.
-2. Start `WinVosk.exe` from the unpacked folder.
-3. The icon appears in the system tray.
-4. Hold F9, speak, release F9 — the text is inserted into the active
+3. Start `WinVosk.exe` from the unpacked folder.
+4. The icon appears in the system tray.
+5. Hold F9, speak, release F9 — the text is inserted into the active
    window.
-5. Settings live in `settings.json`, custom words in `phrases.txt`
+6. Settings live in `settings.json`, custom words in `phrases.txt`
    (example: `phrases.example.txt`).
 
-This repository contains no ready build: the EXE, DLLs and the Vosk
-model are not published here.
+The Git repository contains no binary files. The ready-to-use build
+with the EXE, DLLs and Vosk model is published separately in GitHub
+Releases.
 
 ### Known limitations
 
@@ -312,15 +331,21 @@ model are not published here.
 - Full licence text: [LICENSE](LICENSE).
 - Change notices: [NOTICE](NOTICE).
 - Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- Audit and open questions: [docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md).
+- Licence audit and component inventory: [docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md).
 - Notes on the source code: [docs/SOURCE_NOTES.md](docs/SOURCE_NOTES.md).
 
-The main unresolved issue is the LGPL-3.0 licence of `pystray`, which
-is bundled into the PyInstaller archive. Until it is resolved, no
-binary release is published. Bytecode extracted from `WinVosk.exe` is
-not presented as the original source code.
+In version 1.0.0 the LGPL-licensed `pystray` component was removed
+from the build and replaced with an original Win32 system-tray
+implementation. The licence audit, component inventory and full licence
+texts are in [docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md),
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses/](licenses/).
+This is a technical review, not legal advice. Bytecode extracted from
+`WinVosk.exe` is not presented as the original source code.
 
 ### About the author
+
+The VoskF9 changes were made by Vitalii Moskalev, GitHub:
+<https://github.com/Adgjm777>. See [AUTHORSHIP.md](AUTHORSHIP.md) for details.
 
 I build my own software solutions, automate tasks and develop tools
 using modern AI technologies.
@@ -346,13 +371,13 @@ Areas of interest:
 
 ### Contact
 
-- Phone: **+7 988 970-00-17**
-- Telegram: contact by phone **+7 988 970-00-17**
-- MAX: contact by phone **+7 988 970-00-17**
+- Telegram: <https://t.me/vitaliihihi>
+- MAX: <https://web.max.ru/185928562>
+- GitHub: <https://github.com/Adgjm777>
 
-Direct profile links for Telegram and MAX are intentionally omitted:
-they should be added only after the correct address has been verified.
-WhatsApp is not used in this project.
+Telegram and MAX are the primary channels for project questions, bug
+reports and collaboration proposals. WhatsApp is not used in this
+project.
 
 ### Differences from WinVosk 2.2.0
 
@@ -370,8 +395,9 @@ Details: [docs/CHANGES.md](docs/CHANGES.md).
 
 ### Repository status
 
-The repository contains documentation and licence materials only. It
-does not contain:
+The Git repository contains documentation, authorship information and
+licence materials only. Binary files are published in GitHub
+Releases. The repository does not contain:
 
 - `WinVosk.exe` or any other executables;
 - the Vosk model;
