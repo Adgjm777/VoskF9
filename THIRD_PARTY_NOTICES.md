@@ -84,3 +84,7 @@ go in; the others must not.
 
 2026-10-02, Windows x64, Python 3.14.2, from the versions installed by
 `requirements.txt` and the resulting `dist\WinVosk\` folder.
+
+## Review note (2026-12-03)
+
+No new third-party dependencies were added for the punctuation and insertion work; that module uses only the Python standard library. The unresolved items listed above (pystray LGPL-3.0 bundling, missing full texts for PortAudio, Kaldi/OpenFst, CLDR and the extra PYZ modules, unconfirmed WinVosk 2.2.0 tag, missing LICENSE in the model folder) remain open. This repository publishes documentation only, without EXE, DLL or model files.
